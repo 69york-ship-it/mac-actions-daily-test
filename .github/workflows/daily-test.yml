@@ -1,0 +1,18 @@
+name: Daily Scheduled Test
+
+on:
+  schedule:
+    # Runs every day at 00:00 UTC (08:00 Asia/Taipei)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  daily-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print UTC and Taipei time
+        run: |
+          echo "=== GitHub Actions Daily Test ==="
+          echo "UTC Time:    $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "Taipei Time: $(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "Status: OK"
